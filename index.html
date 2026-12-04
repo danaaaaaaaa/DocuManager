@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentenvergleich</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dokumentenvergleich</h1>
+    <p>Die Dateien werden nur in deinem Browser verarbeitet und nicht hochgeladen.</p>
+  </header>
+
+  <section class="drops">
+    <label class="drop" id="dropA">
+      <strong>Datei A (Original)</strong>
+      <span class="filename">Hierher ziehen oder klicken</span>
+      <input type="file">
+    </label>
+    <label class="drop" id="dropB">
+      <strong>Datei B (Vergleich)</strong>
+      <span class="filename">Hierher ziehen oder klicken</span>
+      <input type="file">
+    </label>
+  </section>
+  <p class="hint">PDF, XLSX/XLSM, DOCX, PPTX, CSV/TSV und Textdateien. Andere Formate werden nur bitgenau geprüft.</p>
+
+  <details class="options">
+    <summary>Einstellungen</summary>
+    <label><input type="checkbox" id="optSpace" checked> Mehrfache Leerzeichen sowie Leerzeichen am Rand ignorieren</label>
+    <label><input type="checkbox" id="optCase"> Groß-/Kleinschreibung ignorieren</label>
+    <label><input type="checkbox" id="optSentence"> Satzweise statt zeilenweise vergleichen (bei anderem Umbruch; bei verschiedenen Formaten automatisch)</label>
+    <label><input type="checkbox" id="optVisual" checked> PDF-Seiten zusätzlich optisch vergleichen</label>
+    <label>Zahlentoleranz in Tabellen <input type="number" id="optTolerance" value="0" min="0" step="any"></label>
+  </details>
+
+  <div class="actions">
+    <button id="btnCompare" disabled>Vergleichen</button>
+    <button id="btnSwap" class="secondary">A ↔ B tauschen</button>
+  </div>
+
+  <p id="status" role="status"></p>
+  <div id="result"></div>
+</main>
+
+<!-- JSZip öffnet die Office-Formate (XLSX, DOCX, PPTX sind ZIP-Archive) -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/readers-office.js"></script>
+<script src="js/readers-other.js"></script>
+<script src="js/diff.js"></script>
+<script src="js/comparer.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
