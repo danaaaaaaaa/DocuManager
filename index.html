@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dokumentenvergleich</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Dokumentenvergleich</h1>
+    <p>Die Dateien werden nur in deinem Browser verarbeitet und nicht hochgeladen.</p>
+  </header>
+
+  <nav class="tabs">
+    <button id="tabCompare" class="active">Zwei Dateien vergleichen</button>
+    <button id="tabBatch">Stapel: Duplikate &amp; Umbenennen</button>
+  </nav>
+
+  <!-- ===== Reiter 1: Zwei Dateien vergleichen ===== -->
+  <section id="viewCompare">
+    <section class="drops">
+      <label class="drop" id="dropA">
+        <strong>Datei A (Original)</strong>
+        <span class="filename">Hierher ziehen oder klicken</span>
+        <input type="file">
+      </label>
+      <label class="drop" id="dropB">
+        <strong>Datei B (Vergleich)</strong>
+        <span class="filename">Hierher ziehen oder klicken</span>
+        <input type="file">
+      </label>
+    </section>
+    <p class="hint">PDF, XLSX/XLSM, DOCX, PPTX, CSV/TSV und Textdateien. Andere Formate werden nur bitgenau geprüft.</p>
+
+    <details class="options">
+      <summary>Einstellungen</summary>
+      <label><input type="checkbox" id="optSpace" checked> Mehrfache Leerzeichen sowie Leerzeichen am Rand ignorieren</label>
+      <label><input type="checkbox" id="optCase"> Groß-/Kleinschreibung ignorieren</label>
+      <label><input type="checkbox" id="optSentence"> Satzweise statt zeilenweise vergleichen (bei anderem Umbruch; bei verschiedenen Formaten automatisch)</label>
+      <label><input type="checkbox" id="optVisual" checked> PDF-Seiten zusätzlich optisch vergleichen</label>
+      <label>Zahlentoleranz in Tabellen <input type="number" id="optTolerance" value="0" min="0" step="any"></label>
+    </details>
+
+    <div class="actions">
+      <button id="btnCompare" disabled>Vergleichen</button>
+      <button id="btnSwap" class="secondary">A ↔ B tauschen</button>
+    </div>
+
+    <p id="status" role="status"></p>
+    <div id="result"></div>
+  </section>
+
+  <!-- ===== Reiter 2: Stapel ===== -->
+  <section id="viewBatch" hidden>
+    <p class="hint">Beliebig viele Dateien auf einmal: Duplikate werden automatisch gefunden, und die Dokumente lassen sich nach dem Schema jjmmtt_firma_thema umbenennen.</p>
+    <label class="drop" id="batchDrop">
+      <strong>Dateien oder Ordner hierher ziehen, oder klicken</strong>
+      <span class="filename" id="batchSummary">Noch keine Dateien</span>
+      <input type="file" id="batchInput" multiple>
+    </label>
+
+    <div class="actions">
+      <button id="btnBatchFolder" class="secondary">Ordner wählen</button>
+      <input type="file" id="batchFolder" webkitdirectory hidden>
+      <button id="btnBatchClear" class="secondary">Liste leeren</button>
+    </div>
+
+    <details class="options">
+      <summary>Einstellungen</summary>
+      <label><input type="checkbox" id="batchOcr" checked> Texterkennung (OCR) für Scans und Bilder verwenden</label>
+      <label>OCR-Seiten pro Datei höchstens
+        <select id="batchOcrPages"><option>1</option><option selected>2</option><option>3</option><option>5</option><option>10</option></select>
+      </label>
+      <label>Als „ähnlich“ gelten Dateien ab
+        <select id="batchThreshold"><option value="98">98 %</option><option value="90" selected>90 %</option><option value="80">80 %</option><option value="70">70 %</option></select>
+        Textübereinstimmung
+      </label>
+      <label>Eigene Firma bzw. eigener Name (wird als Firma nie vorgeschlagen, mehrere mit Komma)
+        <input type="text" id="batchOwn" placeholder="z. B. Max Mustermann, Mustermann Bau">
+      </label>
+    </details>
+
+    <div class="actions">
+      <button id="btnBatchRun" disabled>Analysieren</button>
+    </div>
+    <p id="batchStatus" role="status"></p>
+    <div id="batchResult"></div>
+  </section>
+</main>
+
+<!-- JSZip öffnet die Office-Formate (XLSX, DOCX, PPTX sind ZIP-Archive) und erstellt das ZIP beim Umbenennen -->
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="utils.js"></script>
+<script src="readers-office.js"></script>
+<script src="readers-other.js"></script>
+<script src="diff.js"></script>
+<script src="comparer.js"></script>
+<script src="visual.js"></script>
+<script src="report.js"></script>
+<script src="app.js"></script>
+<script src="ocr.js"></script>
+<script src="extractor.js"></script>
+<script src="duplicates.js"></script>
+<script src="renamer.js"></script>
+<script src="batch-views.js"></script>
+<script src="batch.js"></script>
+</body>
+</html>
